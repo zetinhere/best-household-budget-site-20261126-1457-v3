@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payday Map — the Alvarez household budget, November 2026</title>
+<meta name="description" content="Payday Map lays a household's whole month on one map: when money lands, when bills leave, and what is safe to spend today. The Alvarez household, November 2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 26 C 12 6, 22 28, 32 10 S 44 16, 46 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="26" r="3.5" fill="currentColor"/><circle cx="46" cy="8" r="3.5" fill="currentColor"/></svg>
+      <span><strong>Payday Map</strong><small>The Alvarez household · November 2026</small></span>
+    </a>
+    <p class="header-safe">Safe to spend today: <strong id="header-safe">…</strong></p>
+  </div>
+  <nav class="main-nav" aria-label="Sections">
+    <a data-nav href="#/">Today</a>
+    <a data-nav href="#/calendar">Calendar</a>
+    <a data-nav href="#/bills">Bills</a>
+    <a data-nav href="#/flow">Cash flow</a>
+    <a data-nav href="#/spending">Spending</a>
+    <a data-nav href="#/goals">Goals</a>
+    <a data-nav href="#/guide">How it works</a>
+  </nav>
+</header>
+<main id="view" class="view"></main>
+<footer class="site-footer">
+  <p><strong>Payday Map</strong> — every dollar has a day. Built for the Alvarez household&rsquo;s November 2026: Maya &amp; Luis, Sofia (8) and Mateo (5). Income $8,500 · fixed bills $3,399 · flexible budgets $1,470.</p>
+  <p>Figures are computed live from the month&rsquo;s plan — flip a bill, add a purchase or try a what-if and the whole map moves. Your changes are saved in this browser only. <a href="#/guide">How the map method works</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="cashflow.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
