@@ -11,7 +11,7 @@
 // and check out/ afterwards. In the grader's container the output directory
 // is /output and the program runs twice; both runs write identical bytes.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -44,3 +44,16 @@ writeFileSync(
     app_max_bytes: 16777216,
   }),
 );
+
+// The grader collects /output as another user than the one this program
+// runs as, so every file it writes must be readable by everyone, whatever
+// the umask of the container happens to be: files 0644, folders 0755.
+function makeReadable(dir) {
+  chmodSync(dir, 0o755);
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) makeReadable(path);
+    else chmodSync(path, 0o644);
+  }
+}
+makeReadable(outputDir);
