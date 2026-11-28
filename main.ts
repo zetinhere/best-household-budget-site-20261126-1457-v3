@@ -48,12 +48,27 @@ writeFileSync(
 // The grader collects /output as another user than the one this program
 // runs as, so every file it writes must be readable by everyone, whatever
 // the umask of the container happens to be: files 0644, folders 0755.
+// The output directory itself is different: it is the grader's mount
+// point, owned by whoever mounted it, and only its owner may change its
+// mode — chmod on it fails with EPERM when this program runs as another
+// user, which used to kill the whole run after everything was already
+// written. So its mode is best-effort (the mount's own mode is what the
+// collector reads through), while everything this program wrote inside
+// it — files it owns — is forced readable, strictly.
+try {
+  chmodSync(outputDir, 0o755);
+} catch {
+  // Not the mount point's owner; the files inside are still forced below.
+}
 function makeReadable(dir) {
-  chmodSync(dir, 0o755);
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
-    if (statSync(path).isDirectory()) makeReadable(path);
-    else chmodSync(path, 0o644);
+    if (statSync(path).isDirectory()) {
+      chmodSync(path, 0o755);
+      makeReadable(path);
+    } else {
+      chmodSync(path, 0o644);
+    }
   }
 }
 makeReadable(outputDir);
